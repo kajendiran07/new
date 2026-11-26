@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kajendran Kathiresan (க. கஜேந்திரன்) — Automation Architect, Entrepreneur &amp; Author</title>
+
+    <!-- Google Fonts: Syne & Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tech/Metrics), Noto Sans Tamil (Tamil) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', '"Syne"', 'sans-serif'],
+                        syne: ['"Syne"', '"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        tamil: ['"Noto Sans Tamil"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090A0F',
+                        surface: '#11131C',
+                        surfaceLight: '#FFFFFF',
+                        canvasLight: '#F6F7FB',
+                        gold: {
+                            DEFAULT: '#E5C07B',
+                            soft: '#F2D9A2',
+                            deep: '#B89146',
+                        },
+                        tealAccent: {
+                            DEFAULT: '#2DD4BF',
+                            deep: '#0D9488',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Custom Cyber-Luxury Effects, Spotlight Tracking, 3D Books, Marquee & Equalizer -->
+    <style>
+        :root {
+            --spot-color: rgba(229, 192, 123, 0.14);
+            --spot-border: rgba(229, 192, 123, 0.42);
+        }
+        html:not(.dark) {
+            --spot-color: rgba(184, 145, 70, 0.08);
+            --spot-border: rgba(184, 145, 70, 0.35);
+        }
+
+        /* Ambient Animated Mesh Gradient Orbs */
+        @keyframes floatOrbA {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -25px) scale(1.08); }
+        }
+        @keyframes floatOrbB {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-28px, 22px) scale(1.06); }
+        }
+        .orb-a { animation: floatOrbA 16s ease-in-out infinite; }
+        .orb-b { animation: floatOrbB 20s ease-in-out infinite; }
+
+        /* Subtle Noise/Grid Overlay */
+        .bg-grid-pattern {
+            background-size: 44px 44px;
+            background-image: linear-gradient(to right, rgba(229, 192, 123, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(229, 192, 123, 0.04) 1px, transparent 1px);
+        }
+        html:not(.dark) .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        }
+
+        /* Mouse-Tracking Spotlight Bento Cards */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spot-color), transparent 45%);
+            z-index: 1;
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+        .spotlight-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Infinite Marquee */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Audio Equalizer Bars */
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.22); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            transform: scaleY(0.22);
+            transition: transform 0.25s ease;
+        }
+        .eq-playing .eq-bar {
+            animation: eqBounce 0.9s ease-in-out infinite;
+        }
+        .eq-playing .eq-bar:nth-child(2) { animation-duration: 0.72s; animation-delay: 0.1s; }
+        .eq-playing .eq-bar:nth-child(3) { animation-duration: 1.05s; animation-delay: 0.2s; }
+        .eq-playing .eq-bar:nth-child(4) { animation-duration: 0.65s; animation-delay: 0.05s; }
+        .eq-playing .eq-bar:nth-child(5) { animation-duration: 0.95s; animation-delay: 0.25s; }
+        .eq-playing .eq-bar:nth-child(6) { animation-duration: 0.8s; animation-delay: 0.15s; }
+        .eq-playing .eq-bar:nth-child(7) { animation-duration: 1.1s; animation-delay: 0.3s; }
+        .eq-playing .eq-bar:nth-child(8) { animation-duration: 0.75s; animation-delay: 0.12s; }
+
+        /* 3D CSS Book Cover Mockup */
+        .book-scene {
+            perspective: 1000px;
+        }
+        .book-3d {
+            position: relative;
+            width: 112px;
+            height: 158px;
+            transform-style: preserve-3d;
+            transform: rotateY(-24deg) rotateX(6deg);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: -12px 16px 26px rgba(0, 0, 0, 0.55);
+        }
+        .group:hover .book-3d {
+            transform: rotateY(-8deg) rotateX(2deg) translateY(-6px) scale(1.04);
+        }
+        .book-spine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 18px;
+            height: 100%;
+            transform-origin: left;
+            transform: rotateY(-90deg);
+        }
+        .book-pages {
+            position: absolute;
+            top: 4px;
+            right: -8px;
+            width: 10px;
+            height: calc(100% - 8px);
+            background: repeating-linear-gradient(90deg, #e5e7eb 0px, #e5e7eb 1px, #cbd5e1 2px);
+            transform: translateZ(-5px);
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Pipeline Node Active Glow */
+        .pipe-node {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pipe-node.is-active {
+            border-color: #2DD4BF !important;
+            box-shadow: 0 0 24px rgba(45, 212, 191, 0.28);
+            transform: translateY(-2px);
+        }
+        .pipe-node.is-done {
+            border-color: rgba(229, 192, 123, 0.65) !important;
+        }
+
+        /* Radar Pulse */
+        @keyframes radarPing {
+            0% { transform: scale(0.8); opacity: 0.85; }
+            100% { transform: scale(2.8); opacity: 0; }
+        }
+        .radar-ring {
+            animation: radarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        /* Portfolio Card Filter Transition */
+        .portfolio-item.is-hidden {
+            display: none;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .portfolio-item.animate-in {
+            animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Rotating Role Cursor */
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .typing-cursor {
+            animation: blinkCursor 0.9s infinite;
+        }
+    </style>
+
+    <!-- Pre-render Theme Initializer -->
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('kk-cyber-theme');
+                if (saved === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-canvasLight text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased selection:bg-gold/30 selection:text-gold-soft transition-colors duration-300 overflow-x-hidden">
+
+    <!-- ==================== AMBIENT BACKGROUND MESH & GRID ==================== -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern"></div>
+        <div class="orb-a absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-gold/10 dark:bg-gold/12 blur-[120px]"></div>
+        <div class="orb-b absolute top-1/3 -right-24 w-[380px] h-[380px] rounded-full bg-tealAccent/10 dark:bg-tealAccent/10 blur-[130px]"></div>
+    </div>
+
+    <!-- ==================== 1. FLOATING GLASSMORPHIC NAVBAR ==================== -->
+    <header class="fixed top-4 inset-x-0 z-50 px-3 sm:px-6">
+        <nav aria-label="Main Navigation"
+            class="max-w-6xl mx-auto rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/75 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/40 px-4 sm:px-5 h-16 flex items-center justify-between transition-colors">
+
+            <!-- Brand Monogram KK + Live Availability Pulse -->
+            <a href="#overview" class="flex items-center gap-3 group focus:outline-none">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-obsidian to-slate-800 dark:from-gold/20 dark:to-tealAccent/10 border border-gold/40 flex items-center justify-center shadow-inner">
+                    <span class="font-syne font-extrabold text-sm tracking-wider text-gold">KK</span>
+                    <span class="absolute -top-1 -right-1 flex h-3 w-3" title="Available for Projects">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tealAccent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-tealAccent border-2 border-white dark:border-obsidian"></span>
+                    </span>
+                </div>
+                <div class="hidden sm:flex flex-col leading-tight">
+                    <span class="font-display font-bold text-sm tracking-tight text-slate-900 dark:text-white group-hover:text-gold-deep dark:group-hover:text-gold transition-colors">Kajendran Kathiresan</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-tealAccent-deep dark:text-tealAccent">Available for Projects</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                <a href="#overview" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-gold transition-colors">Overview</a>
+                <a href="#ecosystem" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-gold transition-colors">Automation</a>
+                <a href="#ecosystem" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-gold transition-colors">Soundscapes</a>
+                <a href="#portfolio" data-jump-filter="ventures" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-gold transition-colors">Ventures</a>
+                <a href="#portfolio" data-jump-filter="books" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-gold transition-colors">Books</a>
+                <a href="#contact" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-gold transition-colors">Contact</a>
+            </div>
+
+            <!-- Right Controls: Quick Jump (⌘K), Theme Toggle, Mobile Menu -->
+            <div class="flex items-center gap-2">
+                <!-- Quick Jump Command Palette Trigger -->
+                <button id="open-cmd-btn" type="button"
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 hover:border-gold/50 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all focus:outline-none focus:ring-2 focus:ring-gold/50">
+                    <svg class="w-3.5 h-3.5 text-gold-deep dark:text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Quick Jump</span>
+                    <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-obsidian border border-slate-200 dark:border-white/15 text-slate-500 dark:text-slate-400">⌘K</kbd>
+                </button>
+
+                <!-- Dark / Crisp Light Theme Toggle -->
+                <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode"
+                    class="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 text-gold-deep dark:text-gold hover:border-gold/50 transition-all focus:outline-none focus:ring-2 focus:ring-gold/50">
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                    class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 text-slate-800 dark:text-white focus:outline-none">
+                    <svg id="icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <svg id="icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-surface/95 backdrop-blur-xl p-3 shadow-2xl">
+            <div class="grid grid-cols-2 gap-1.5 text-xs font-medium">
+                <a href="#overview" class="mobile-link px-4 py-3 rounded-xl hover:bg-gold/10 text-slate-700 dark:text-slate-200">Overview</a>
+                <a href="#ecosystem" class="mobile-link px-4 py-3 rounded-xl hover:bg-gold/10 text-slate-700 dark:text-slate-200">Automation</a>
+                <a href="#ecosystem" class="mobile-link px-4 py-3 rounded-xl hover:bg-gold/10 text-slate-700 dark:text-slate-200">Soundscapes</a>
+                <a href="#portfolio" class="mobile-link px-4 py-3 rounded-xl hover:bg-gold/10 text-slate-700 dark:text-slate-200">Ventures &amp; Books</a>
+                <a href="#skills" class="mobile-link px-4 py-3 rounded-xl hover:bg-gold/10 text-slate-700 dark:text-slate-200">Tech Stack</a>
+                <a href="#contact" class="mobile-link px-4 py-3 rounded-xl bg-gold/15 text-gold-deep dark:text-gold font-semibold">Contact Me</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-28 sm:pt-32">
+
+        <!-- ==================== 2. HIGH-IMPACT ASYMMETRIC HERO SECTION ==================== -->
+        <section id="overview" class="pb-16 sm:pb-24 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <!-- Left Side: Kinetic Headline, Rotating Role, Bio & Dual CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+                    <!-- Animated Availability Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-gold/30 bg-white/80 dark:bg-surface/80 backdrop-blur-md shadow-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-tealAccent animate-pulse"></span>
+                        <span class="font-mono text-[11px] sm:text-xs font-medium tracking-wider uppercase text-slate-700 dark:text-gold-soft">
+                            Automation Architect &bull; Entrepreneur &bull; Author
+                        </span>
+                    </div>
+
+                    <!-- Bold Kinetic Headline -->
+                    <h1 class="font-syne font-extrabold text-4xl sm:text-6xl lg:text-[4.1rem] tracking-tight leading-[1.03] text-slate-900 dark:text-white">
+                        Kajendran
+                        <span class="block bg-gradient-to-r from-gold-deep via-gold to-tealAccent-deep dark:from-gold-soft dark:via-gold dark:to-tealAccent bg-clip-text text-transparent">
+                            Kathiresan
+                        </span>
+                    </h1>
+
+                    <!-- Tamil Subtitle -->
+                    <p class="mt-2.5 font-tamil text-base sm:text-lg font-semibold text-gold-deep dark:text-gold/90 tracking-wide">
+                        க. கஜேந்திரன்
+                    </p>
+
+                    <!-- Dynamic Rotating Role Text -->
+                    <div class="mt-5 h-9 flex items-center justify-center lg:justify-start">
+                        <span class="font-mono text-xs sm:text-sm px-3.5 py-1.5 rounded-xl border border-tealAccent/30 bg-tealAccent/10 text-tealAccent-deep dark:text-tealAccent inline-flex items-center gap-1.5">
+                            <span class="opacity-60">&gt;_</span>
+                            <span id="rotating-role">Building Automated Business Systems</span>
+                            <span class="typing-cursor inline-block w-1.5 h-4 bg-tealAccent"></span>
+                        </span>
+                    </div>
+
+                    <!-- Compelling 2-Line Bio -->
+                    <p class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Architecting zero-error Google Workspace pipelines, AppSheet mobile apps, and Looker Studio intelligence from Tamil Nadu—while authoring bilingual KDP journals, curating calm soundscapes, and scaling real-world ventures.
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#portfolio"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold via-gold-soft to-gold text-obsidian font-display font-bold text-sm shadow-xl shadow-gold/20 hover:shadow-gold/35 hover:-translate-y-0.5 transition-all">
+                            Explore My Work
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#contact"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl border border-slate-300 dark:border-white/15 bg-white/80 dark:bg-surface/80 backdrop-blur-md text-slate-900 dark:text-white font-display font-semibold text-sm hover:border-gold/60 hover:-translate-y-0.5 transition-all">
+                            Let&rsquo;s Build Together
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Interactive 3D Architectural Profile Card -->
+                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                    <div id="hero-tilt-card" class="relative w-full max-w-[360px] transition-transform duration-200 ease-out" style="transform-style: preserve-3d;">
+                        <!-- Ambient Halo -->
+                        <div class="pointer-events-none absolute -inset-4 rounded-[2.2rem] bg-gradient-to-tr from-gold/25 via-tealAccent/15 to-transparent blur-2xl opacity-80"></div>
+
+                        <!-- Architectural Glass Frame -->
+                        <div class="spotlight-card relative rounded-[2rem] border border-slate-200/90 dark:border-white/15 bg-white/90 dark:bg-surface/90 p-3.5 shadow-2xl shadow-black/15 dark:shadow-black/60 backdrop-blur-xl">
+                            <div class="group relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-[#131622] via-[#0B0C12] to-[#1D1810] border border-gold/25">
+                                <!-- Corner Brackets -->
+                                <span class="pointer-events-none absolute top-3 left-3 z-20 w-4 h-4 border-t-2 border-l-2 border-gold/70 rounded-tl"></span>
+                                <span class="pointer-events-none absolute top-3 right-3 z-20 w-4 h-4 border-t-2 border-r-2 border-gold/70 rounded-tr"></span>
+                                <span class="pointer-events-none absolute bottom-3 left-3 z-20 w-4 h-4 border-b-2 border-l-2 border-tealAccent/70 rounded-bl"></span>
+                                <span class="pointer-events-none absolute bottom-3 right-3 z-20 w-4 h-4 border-b-2 border-r-2 border-tealAccent/70 rounded-br"></span>
+
+                                <!-- Profile Photo (Untitled-1 copy.jpg) with fallback -->
+                                <img id="profile-photo-img"
+                                    src="Untitled-1 copy.jpg"
+                                    alt="Kajendran Kathiresan"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+
+                                <!-- Artistic Gold KK Monogram Fallback -->
+                                <div id="profile-monogram-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#141724] via-[#090A0F] to-[#1B160D]">
+                                    <div class="w-28 h-28 rounded-3xl border border-gold/40 bg-obsidian/80 flex items-center justify-center shadow-inner mb-4">
+                                        <span class="font-syne text-5xl font-extrabold bg-gradient-to-br from-gold-soft via-gold to-gold-deep bg-clip-text text-transparent">KK</span>
+                                    </div>
+                                    <p class="font-display font-bold text-lg text-white">Kajendran Kathiresan</p>
+                                    <p class="font-tamil text-xs text-gold mt-1">க. கஜேந்திரன்</p>
+                                    <p class="mt-3 font-mono text-[10px] text-slate-400">Click "Update Photo" below to preview</p>
+                                </div>
+
+                                <!-- Bottom Vignette -->
+                                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian/85 via-obsidian/30 to-transparent"></div>
+
+                                <!-- Sleek Hover/Tap 'Update Photo' Button -->
+                                <label for="photo-upload-input"
+                                    class="absolute bottom-3.5 right-3.5 z-30 cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-obsidian/85 hover:bg-obsidian border border-gold/40 text-[11px] font-mono font-medium text-gold-soft backdrop-blur-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all shadow-lg">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                        <circle cx="12" cy="13" r="3"></circle>
+                                    </svg>
+                                    Update Photo
+                                    <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+                                </label>
+                            </div>
+
+                            <!-- Mini-Stat Badges Strip Inside Frame Footer -->
+                            <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+                                <div class="rounded-xl bg-slate-100 dark:bg-obsidian/80 border border-slate-200/80 dark:border-white/5 py-2 px-1">
+                                    <p class="font-mono text-xs font-bold text-gold-deep dark:text-gold">4+</p>
+                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Ventures</p>
+                                </div>
+                                <div class="rounded-xl bg-slate-100 dark:bg-obsidian/80 border border-slate-200/80 dark:border-white/5 py-2 px-1">
+                                    <p class="font-mono text-xs font-bold text-tealAccent-deep dark:text-tealAccent">2</p>
+                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">KDP Books</p>
+                                </div>
+                                <div class="rounded-xl bg-slate-100 dark:bg-obsidian/80 border border-slate-200/80 dark:border-white/5 py-2 px-1">
+                                    <p class="font-mono text-xs font-bold text-slate-900 dark:text-white">100%</p>
+                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Automated</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Top-Left -->
+                        <div class="hidden sm:flex items-center gap-2 absolute -left-7 top-10 px-3.5 py-2 rounded-2xl border border-gold/30 bg-white/95 dark:bg-surface/95 backdrop-blur-xl shadow-xl">
+                            <span class="w-2 h-2 rounded-full bg-gold"></span>
+                            <span class="font-mono text-[11px] font-semibold text-slate-800 dark:text-gold-soft">Apps Script + AppSheet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. INTERACTIVE BENTO GRID ("THE MULTI-DISCIPLINARY ECOSYSTEM") ==================== -->
+        <section id="ecosystem" class="py-16 sm:py-24 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto reveal">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-deep dark:text-gold mb-2">Interactive Ecosystem</p>
+                        <h2 class="font-syne font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+                            Systems, Soundscapes &amp; Scale
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm">
+                        Don&rsquo;t just read about my work&mdash;run a live automation simulation or listen to an ambient soundscape right here.
+                    </p>
+                </div>
+
+                <!-- Asymmetric 12-Column Bento Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+                    <!-- BENTO CARD 1 (Large): Live Automation Flow Visualizer -->
+                    <div class="lg:col-span-7 spotlight-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-surface/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-black/5">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-lg bg-tealAccent/15 text-tealAccent-deep dark:text-tealAccent font-semibold">Interactive Demo</span>
+                                    <h3 class="mt-2 font-display font-bold text-xl text-slate-900 dark:text-white">Live Automation Flow Visualizer</h3>
+                                </div>
+                                <button id="run-pipeline-btn" type="button"
+                                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-tealAccent-deep to-tealAccent dark:from-tealAccent dark:to-emerald-300 text-white dark:text-obsidian font-mono text-xs font-bold shadow-md shadow-tealAccent/20 hover:scale-[1.03] active:scale-[0.98] transition-all focus:outline-none">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                    <span id="run-pipeline-label">Run Demo Pipeline</span>
+                                </button>
+                            </div>
+
+                            <!-- 4-Step Animated Pipeline Nodes -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div id="pipe-step-1" class="pipe-node rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-obsidian/70 p-4">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="font-mono text-[10px] text-slate-400">STEP 01</span>
+                                        <span class="pipe-dot w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    </div>
+                                    <p class="font-display font-semibold text-sm text-slate-900 dark:text-white">Google Form / AppSheet Entry</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Kitchen wastage, stock &amp; billing input</p>
+                                </div>
+
+                                <div id="pipe-step-2" class="pipe-node rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-obsidian/70 p-4">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="font-mono text-[10px] text-slate-400">STEP 02</span>
+                                        <span class="pipe-dot w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    </div>
+                                    <p class="font-display font-semibold text-sm text-slate-900 dark:text-white">Sheets Formula Engine</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Auto-validation, KPI &amp; overtime math</p>
+                                </div>
+
+                                <div id="pipe-step-3" class="pipe-node rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-obsidian/70 p-4">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="font-mono text-[10px] text-slate-400">STEP 03</span>
+                                        <span class="pipe-dot w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    </div>
+                                    <p class="font-display font-semibold text-sm text-slate-900 dark:text-white">Apps Script PDF Builder</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Branded multi-unit report PDF export</p>
+                                </div>
+
+                                <div id="pipe-step-4" class="pipe-node rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-obsidian/70 p-4">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="font-mono text-[10px] text-slate-400">STEP 04</span>
+                                        <span class="pipe-dot w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    </div>
+                                    <p class="font-display font-semibold text-sm text-slate-900 dark:text-white">Auto-Email &amp; Looker Dashboard</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Instant executive delivery &amp; live sync</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Execution Terminal Log -->
+                        <div class="mt-4 rounded-2xl bg-slate-900 dark:bg-obsidian border border-white/10 px-4 py-3 font-mono text-[11px] text-slate-300 flex items-center justify-between gap-3">
+                            <span id="pipeline-log" class="truncate text-tealAccent">&gt; Ready. Click "Run Demo Pipeline" to simulate zero-error workflow.</span>
+                            <span id="pipeline-timer" class="shrink-0 text-gold">0.0s</span>
+                        </div>
+                    </div>
+
+                    <!-- BENTO CARD 2: Built-in "The Oasis Sounds" Ambient Soundscape Player (Web Audio API) -->
+                    <div class="lg:col-span-5 spotlight-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-surface/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-black/5">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-lg bg-gold/15 text-gold-deep dark:text-gold font-semibold">Web Audio Synth</span>
+                                <span id="audio-status-badge" class="font-mono text-[10px] text-slate-400 uppercase">Idle</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">The Oasis Sounds</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                Pure instrumental harmonic drone &amp; soft temple chime generator. Put on headphones &amp; unwind.
+                            </p>
+
+                            <!-- Equalizer & Play Controls -->
+                            <div class="mt-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian/80 p-4">
+                                <div class="flex items-center gap-4">
+                                    <button id="oasis-play-btn" type="button" aria-label="Play or Pause Ambient Soundscape"
+                                        class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-gold to-gold-deep text-obsidian flex items-center justify-center shadow-lg shadow-gold/25 hover:scale-105 active:scale-95 transition-transform focus:outline-none">
+                                        <svg id="oasis-icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                        <svg id="oasis-icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
+                                    </button>
+
+                                    <!-- Real-time Animated Equalizer Bars -->
+                                    <div id="oasis-eq" class="flex-1 flex items-end justify-center gap-1.5 h-10 px-2">
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-gold-deep to-gold"></span>
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-gold-deep to-tealAccent"></span>
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-gold-deep to-gold-soft"></span>
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-tealAccent-deep to-tealAccent"></span>
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-gold-deep to-gold"></span>
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-gold-deep to-tealAccent"></span>
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-gold-deep to-gold-soft"></span>
+                                        <span class="eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-tealAccent-deep to-tealAccent"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Volume Slider -->
+                                <div class="mt-4 flex items-center gap-3">
+                                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"></path>
+                                    </svg>
+                                    <input id="oasis-volume" type="range" min="0" max="100" value="45" aria-label="Ambient Sound Volume"
+                                        class="w-full accent-amber-400 cursor-pointer h-1.5 rounded-lg bg-slate-200 dark:bg-slate-700" />
+                                    <span id="oasis-vol-label" class="font-mono text-[10px] text-slate-400 w-7 text-right">45%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Brand Links -->
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 hover:border-gold/50 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors">
+                                YouTube &middot; The Oasis Sounds
+                            </a>
+                            <a href="https://instagram.com/theoasis.you" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 hover:border-tealAccent/50 text-xs font-mono text-slate-700 dark:text-tealAccent transition-colors">
+                                @theoasis.you
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- BENTO CARD 3: Animated Metrics Counter -->
+                    <div id="metrics-card" class="lg:col-span-7 spotlight-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-surface/80 backdrop-blur-xl p-6 sm:p-7 shadow-lg shadow-black/5">
+                        <div class="flex items-center justify-between mb-5">
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Impact By The Numbers</p>
+                            <span class="font-mono text-[10px] text-gold-deep dark:text-gold">VERIFIED TRACK RECORD</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="rounded-2xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200/80 dark:border-white/5 p-4">
+                                <p class="font-syne font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                                    <span class="metric-counter" data-target="15">0</span><span class="text-gold">+</span>
+                                </p>
+                                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Systems Automated</p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200/80 dark:border-white/5 p-4">
+                                <p class="font-syne font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                                    <span class="metric-counter" data-target="6">0</span><span class="text-tealAccent">+</span>
+                                </p>
+                                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Custom Apps Built</p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200/80 dark:border-white/5 p-4">
+                                <p class="font-syne font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                                    <span class="metric-counter" data-target="2">0</span>
+                                </p>
+                                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Published KDP Books</p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200/80 dark:border-white/5 p-4">
+                                <p class="font-syne font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                                    <span class="metric-counter" data-target="4">0</span><span class="text-gold">+</span>
+                                </p>
+                                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Business Units Managed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BENTO CARD 4: Location Radar & Live IST Clock -->
+                    <div class="lg:col-span-5 spotlight-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-surface/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-black/5">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="font-mono text-[10px] uppercase tracking-widest text-tealAccent-deep dark:text-tealAccent">Base &amp; Live Time</p>
+                                <h3 class="mt-1.5 font-display font-bold text-xl text-slate-900 dark:text-white">Tamil Nadu, India</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Serving clients globally &amp; across South India</p>
+                            </div>
+                            <!-- Animated Radar Pulse -->
+                            <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+                                <span class="radar-ring absolute w-6 h-6 rounded-full border border-tealAccent/60"></span>
+                                <span class="w-3 h-3 rounded-full bg-tealAccent shadow-lg shadow-tealAccent/50"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] font-mono uppercase text-slate-400">Local Time (IST)</p>
+                                <p id="live-ist-clock" class="font-mono text-lg font-semibold text-gold-deep dark:text-gold">--:--:-- IST</p>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-xl bg-gold/10 border border-gold/25 font-mono text-[11px] text-gold-deep dark:text-gold-soft">UTC +05:30</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SKILLS & TECH STACK MARQUEE ==================== -->
+        <section id="skills" class="py-10 border-y border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-surface/40 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-5 flex items-center justify-between">
+                <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Core Stack &amp; Capabilities</p>
+                <span class="font-mono text-[10px] text-gold-deep dark:text-gold">HOVER TO PAUSE</span>
+            </div>
+
+            <div class="marquee-wrapper relative overflow-hidden">
+                <!-- Edge Fade Masks -->
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-canvasLight dark:from-obsidian to-transparent"></div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-canvasLight dark:from-obsidian to-transparent"></div>
+
+                <div class="marquee-track gap-3.5 py-2">
+                    <!-- Set 1 -->
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Google Sheets</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Google Apps Script</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>AppSheet</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Looker Studio</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Business Operations</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Amazon KDP</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Suno AI</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Web Automation</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Digital Strategy</span>
+
+                    <!-- Set 2 (Seamless Loop Duplicate) -->
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Google Sheets</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Google Apps Script</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>AppSheet</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Looker Studio</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Business Operations</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Amazon KDP</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Suno AI</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Web Automation</span>
+                    <span class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface font-mono text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealAccent"></span>Digital Strategy</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE FILTERABLE PORTFOLIO WITH 3D BOOKS & CASE STUDY MODAL ==================== -->
+        <section id="portfolio" class="py-20 sm:py-28 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto reveal">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-deep dark:text-gold mb-2">Selected Portfolio</p>
+                        <h2 class="font-syne font-bold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight">
+                            Work, Books &amp; Ventures
+                        </h2>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Portfolio Categories">
+                        <button type="button" data-filter="all" class="pf-tab active px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all bg-gold text-obsidian shadow-md shadow-gold/20">All (6)</button>
+                        <button type="button" data-filter="automation" class="pf-tab px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-surface/80 text-slate-700 dark:text-slate-300 hover:border-gold/50">Automation &amp; Apps</button>
+                        <button type="button" data-filter="books" class="pf-tab px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-surface/80 text-slate-700 dark:text-slate-300 hover:border-gold/50">Books (KDP)</button>
+                        <button type="button" data-filter="ventures" class="pf-tab px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-surface/80 text-slate-700 dark:text-slate-300 hover:border-gold/50">Ventures &amp; Media</button>
+                    </div>
+                </div>
+
+                <!-- 6 Rich Interactive Portfolio Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Project 1: Hospitality Ops & Automation Suite -->
+                    <article data-category="automation" data-case="hospitality"
+                        class="portfolio-item spotlight-card group flex flex-col rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl overflow-hidden hover:-translate-y-1.5 hover:border-gold/50 shadow-lg shadow-black/5">
+                        <div class="relative h-48 bg-gradient-to-br from-[#0F172A] via-[#111827] to-[#1E1B12] p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-tealAccent/15 border border-tealAccent/30 font-mono text-[10px] uppercase tracking-wider text-tealAccent">Automation</span>
+                                <span class="font-mono text-[10px] text-slate-400">4 UNITS LIVE</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-2">
+                                    <span class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-200">Central Kitchen</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-200">Annamaya</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-200">+2</span>
+                                </div>
+                                <p class="font-display font-bold text-lg text-white">Hospitality Ops Engine</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-gold-deep dark:group-hover:text-gold transition-colors">
+                                Hospitality Ops &amp; Automation Suite
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Multi-unit automation across Central Kitchen, Annamaya, Velliah, and High Key Bar Kitchen—automating inventory, food wastage PDF reports, attendance &amp; overtime.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Sheets &middot; Apps Script</span>
+                                <button type="button" data-open-case="hospitality" class="font-mono text-xs font-semibold text-gold-deep dark:text-gold hover:underline">
+                                    View Case Study &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: THANJAVUR FARMERS & TNJ BILLS -->
+                    <article data-category="automation" data-case="appsheet"
+                        class="portfolio-item spotlight-card group flex flex-col rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl overflow-hidden hover:-translate-y-1.5 hover:border-gold/50 shadow-lg shadow-black/5">
+                        <div class="relative h-48 bg-gradient-to-br from-[#0B1E1A] via-[#0F171A] to-[#1D1B11] p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-tealAccent/15 border border-tealAccent/30 font-mono text-[10px] uppercase tracking-wider text-tealAccent">AppSheet Apps</span>
+                                <span class="font-mono text-[10px] text-slate-400">ANDROID &amp; iOS</span>
+                            </div>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <p class="font-mono text-[10px] text-gold-soft uppercase">Field &amp; Billing Suite</p>
+                                    <p class="font-display font-bold text-lg text-white">THANJAVUR FARMERS &amp; TNJ BILLS</p>
+                                </div>
+                                <svg class="w-10 h-10 text-tealAccent/40 shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                                    <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                                    <path stroke-linecap="round" d="M10 18h4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-gold-deep dark:group-hover:text-gold transition-colors">
+                                THANJAVUR FARMERS &amp; TNJ BILLS
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Custom no-code mobile applications engineered on AppSheet for agricultural field coordination, real-time billing, and daily hotel operations.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">AppSheet &middot; Cloud Sync</span>
+                                <button type="button" data-open-case="appsheet" class="font-mono text-xs font-semibold text-gold-deep dark:text-gold hover:underline">
+                                    View Case Study &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: KDP Book 1 (English) with 3D CSS Book Cover -->
+                    <article data-category="books" data-case="book-en"
+                        class="portfolio-item spotlight-card group flex flex-col rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl overflow-hidden hover:-translate-y-1.5 hover:border-gold/50 shadow-lg shadow-black/5">
+                        <div class="relative h-56 bg-gradient-to-br from-[#191512] via-[#111014] to-[#241B10] p-5 flex items-center justify-center book-scene overflow-hidden">
+                            <span class="absolute top-4 left-4 px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[10px] uppercase tracking-wider text-gold-soft">Amazon KDP</span>
+                            <!-- 3D Book Mockup -->
+                            <div class="book-3d rounded-r-md bg-gradient-to-br from-[#1C1917] via-[#0C0A09] to-[#292014] border border-gold/40 p-3 flex flex-col justify-between">
+                                <div class="book-spine bg-gradient-to-b from-gold-deep via-obsidian to-gold-deep border-r border-gold/30"></div>
+                                <div class="book-pages"></div>
+                                <p class="font-mono text-[7px] uppercase tracking-[0.2em] text-gold/80">76-Page Journal</p>
+                                <div>
+                                    <p class="font-syne font-bold text-[11px] leading-tight text-white">THE UNSENT LETTERS</p>
+                                    <div class="my-1 h-px w-8 bg-gold/60"></div>
+                                    <p class="font-mono text-[7px] text-gold-soft">THE MASK STAYS HERE</p>
+                                </div>
+                                <p class="font-mono text-[7px] text-slate-400">K. KAJENDRAN</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-gold-deep dark:group-hover:text-gold transition-colors">
+                                THE UNSENT LETTERS / THE MASK STAYS HERE
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                A 76-page psychological guided journal published on Amazon KDP, structured to help readers release unspoken thoughts and rediscover clarity.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">English &middot; 76 Pages</span>
+                                <button type="button" data-open-case="book-en" class="font-mono text-xs font-semibold text-gold-deep dark:text-gold hover:underline">
+                                    View Case Study &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: KDP Book 2 (Tamil) with 3D CSS Book Cover -->
+                    <article data-category="books" data-case="book-ta"
+                        class="portfolio-item spotlight-card group flex flex-col rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl overflow-hidden hover:-translate-y-1.5 hover:border-gold/50 shadow-lg shadow-black/5">
+                        <div class="relative h-56 bg-gradient-to-br from-[#19121B] via-[#101016] to-[#201911] p-5 flex items-center justify-center book-scene overflow-hidden">
+                            <span class="absolute top-4 left-4 px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[10px] uppercase tracking-wider text-gold-soft">Tamil KDP</span>
+                            <!-- 3D Book Mockup -->
+                            <div class="book-3d rounded-r-md bg-gradient-to-br from-[#231926] via-[#110D14] to-[#261D12] border border-gold/40 p-3 flex flex-col justify-between">
+                                <div class="book-spine bg-gradient-to-b from-gold via-obsidian to-gold-deep border-r border-gold/30"></div>
+                                <div class="book-pages"></div>
+                                <p class="font-mono text-[7px] uppercase tracking-[0.2em] text-tealAccent">74 Pages</p>
+                                <div>
+                                    <p class="font-tamil font-bold text-[10px] leading-snug text-white">கண்ணாடிக்குத் தெரியாத என் முகம்</p>
+                                    <div class="my-1.5 h-px w-8 bg-gold/60"></div>
+                                    <p class="font-tamil text-[7px] text-gold-soft">சுய-சிந்தனை இதழ்</p>
+                                </div>
+                                <p class="font-tamil text-[7px] text-slate-300">க. கஜேந்திரன்</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-tamil font-bold text-lg text-slate-900 dark:text-white group-hover:text-gold-deep dark:group-hover:text-gold transition-colors">
+                                கண்ணாடிக்குத் தெரியாத என் முகம்
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                A 74-page Tamil self-reflection guided journal published on Amazon KDP, blending deep emotional honesty with expressive Tamil literary prompts.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Tamil &middot; 74 Pages</span>
+                                <button type="button" data-open-case="book-ta" class="font-mono text-xs font-semibold text-gold-deep dark:text-gold hover:underline">
+                                    View Case Study &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: The Oasis Sounds & @theoasis.you -->
+                    <article data-category="ventures" data-case="oasis"
+                        class="portfolio-item spotlight-card group flex flex-col rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl overflow-hidden hover:-translate-y-1.5 hover:border-gold/50 shadow-lg shadow-black/5">
+                        <div class="relative h-48 bg-gradient-to-br from-[#0B1920] via-[#0C131B] to-[#1A160E] p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[10px] uppercase tracking-wider text-gold-soft">Media Brand</span>
+                                <span class="font-mono text-[10px] text-tealAccent">YOUTUBE &amp; IG</span>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[10px] text-slate-400 uppercase">Pure Instrumental Relaxation</p>
+                                <p class="font-display font-bold text-lg text-white">The Oasis Sounds</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-gold-deep dark:group-hover:text-gold transition-colors">
+                                The Oasis Sounds &amp; @theoasis.you
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Pure instrumental sleep music &amp; temple ambience YouTube channel paired with a serene mindfulness and daily calm Instagram community.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Audio &middot; Suno AI</span>
+                                <button type="button" data-open-case="oasis" class="font-mono text-xs font-semibold text-gold-deep dark:text-gold hover:underline">
+                                    View Case Study &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Kaja Traders & Mobility Ventures -->
+                    <article data-category="ventures" data-case="ventures"
+                        class="portfolio-item spotlight-card group flex flex-col rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl overflow-hidden hover:-translate-y-1.5 hover:border-gold/50 shadow-lg shadow-black/5">
+                        <div class="relative h-48 bg-gradient-to-br from-[#131C14] via-[#101512] to-[#1E190E] p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[10px] uppercase tracking-wider text-gold-soft">Ventures</span>
+                                <span class="font-mono text-[10px] text-slate-400">B2B &amp; MOBILITY</span>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[10px] text-tealAccent uppercase">Trade &amp; Self-Drive</p>
+                                <p class="font-display font-bold text-lg text-white">Kaja Traders &amp; Car Rentals</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-gold-deep dark:group-hover:text-gold transition-colors">
+                                Kaja Traders &amp; Mobility Ventures
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                B2B agricultural produce export venture under Kaja Traders alongside a customer-first Own-Drive Car Rental business serving Tamil Nadu.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Export &middot; Mobility</span>
+                                <button type="button" data-open-case="ventures" class="font-mono text-xs font-semibold text-gold-deep dark:text-gold hover:underline">
+                                    View Case Study &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. INTERACTIVE CONTACT & PROJECT INQUIRY HUB ==================== -->
+        <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-slate-200/80 dark:border-white/10">
+            <div class="max-w-6xl mx-auto reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Left Column: Direct Email & Quick Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-deep dark:text-gold mb-2">Contact Hub</p>
+                            <h2 class="font-syne font-bold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight leading-tight">
+                                Let&rsquo;s Build Something <span class="text-gold-deep dark:text-gold">Remarkable</span>
+                            </h2>
+                            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Ready to automate your business workflows, launch an AppSheet app, or collaborate on a venture? Pick a topic and drop a message.
+                            </p>
+                        </div>
+
+                        <!-- One-Click Copy Email Card -->
+                        <div class="spotlight-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl p-6 shadow-lg shadow-black/5">
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-3">Direct Email</p>
+                            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-white/10">
+                                <a href="mailto:k.kaja.avk@gmail.com" class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-gold truncate">
+                                    k.kaja.avk@gmail.com
+                                </a>
+                                <button type="button" data-copy-email
+                                    class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold text-obsidian font-mono text-xs font-bold hover:bg-gold-soft transition-colors focus:outline-none">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                                    </svg>
+                                    Copy
+                                </button>
+                            </div>
+
+                            <div class="mt-5 grid grid-cols-2 gap-2.5 text-xs font-medium">
+                                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-gold/50 text-center text-slate-700 dark:text-slate-300 transition-colors">YouTube</a>
+                                <a href="https://instagram.com/theoasis.you" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-gold/50 text-center text-slate-700 dark:text-slate-300 transition-colors">Instagram</a>
+                                <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-gold/50 text-center text-slate-700 dark:text-slate-300 transition-colors">Amazon KDP</a>
+                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-gold/50 text-center text-slate-700 dark:text-slate-300 transition-colors">LinkedIn</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Pill Selector + Inquiry Form -->
+                    <div class="lg:col-span-7">
+                        <div class="spotlight-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-surface/85 backdrop-blur-xl p-6 sm:p-8 shadow-lg shadow-black/5">
+                            <form id="contact-form" novalidate class="space-y-5">
+                                <!-- Interactive "What are we building?" Pill Selector -->
+                                <div>
+                                    <label class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5">
+                                        What are we building?
+                                    </label>
+                                    <div id="topic-pills" class="flex flex-wrap gap-2">
+                                        <button type="button" data-topic="Google Sheets Automation" class="topic-pill active px-3.5 py-2 rounded-xl text-xs font-medium bg-gold text-obsidian font-semibold transition-all">Google Sheets Automation</button>
+                                        <button type="button" data-topic="AppSheet App" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-slate-700 dark:text-slate-300 hover:border-gold/50 transition-all">AppSheet App</button>
+                                        <button type="button" data-topic="Looker Dashboard" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-slate-700 dark:text-slate-300 hover:border-gold/50 transition-all">Looker Dashboard</button>
+                                        <button type="button" data-topic="Business Collaboration" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-slate-700 dark:text-slate-300 hover:border-gold/50 transition-all">Business Collaboration</button>
+                                        <button type="button" data-topic="General Hello" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-slate-700 dark:text-slate-300 hover:border-gold/50 transition-all">General Hello</button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="c-name" class="block font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5">Your Name</label>
+                                        <input id="c-name" type="text" required placeholder="e.g., Arjun Kumar"
+                                            class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold/60" />
+                                    </div>
+                                    <div>
+                                        <label for="c-email" class="block font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5">Your Email</label>
+                                        <input id="c-email" type="email" required placeholder="you@company.com"
+                                            class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold/60" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="c-message" class="block font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1.5">Project Details</label>
+                                    <textarea id="c-message" rows="4" required placeholder="Briefly describe your workflow, goals, or timeline..."
+                                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold/60 resize-y"></textarea>
+                                </div>
+
+                                <div id="c-error" class="hidden rounded-xl px-4 py-2.5 text-xs font-medium bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-300"></div>
+
+                                <div class="flex flex-wrap items-center gap-3 pt-1">
+                                    <button type="submit"
+                                        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold via-gold-soft to-gold text-obsidian font-display font-bold text-sm shadow-xl shadow-gold/20 hover:-translate-y-0.5 transition-all">
+                                        Send Inquiry
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                        </svg>
+                                    </button>
+                                    <button id="mailto-launch-btn" type="button"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-slate-200 dark:border-white/15 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 hover:border-tealAccent/60 hover:text-tealAccent-deep dark:hover:text-tealAccent transition-colors">
+                                        Open in Email App &nearr;
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Animated Confirmation State -->
+                            <div id="c-success" class="hidden py-10 text-center space-y-4">
+                                <div class="w-16 h-16 mx-auto rounded-2xl bg-tealAccent/15 border border-tealAccent/40 text-tealAccent flex items-center justify-center">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-syne font-bold text-2xl text-slate-900 dark:text-white">Inquiry Ready &amp; Logged!</h3>
+                                <p id="c-success-text" class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto"></p>
+                                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                                    <a id="c-success-mailto" href="mailto:k.kaja.avk@gmail.com"
+                                        class="px-5 py-2.5 rounded-xl bg-gold text-obsidian font-mono text-xs font-bold hover:bg-gold-soft transition-colors">
+                                        Send via Email App &nearr;
+                                    </a>
+                                    <button id="c-reset-btn" type="button"
+                                        class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-gold/50 transition-colors">
+                                        New Message
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-obsidian/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-obsidian border border-gold/40 flex items-center justify-center font-syne font-extrabold text-xs text-gold">KK</span>
+                <p class="text-xs text-slate-500 dark:text-slate-400">&copy; 2026 Kajendran Kathiresan (க. கஜேந்திரன்). Crafted with precision.</p>
+            </div>
+            <a href="#overview" class="font-mono text-xs text-gold-deep dark:text-gold hover:underline">Back to Top &uarr;</a>
+        </div>
+    </footer>
+
+    <!-- ==================== COMMAND PALETTE MODAL (⌘K QUICK JUMP) ==================== -->
+    <div id="cmd-modal" class="hidden fixed inset-0 z-[70] flex items-start justify-center pt-20 sm:pt-28 px-4 bg-obsidian/70 backdrop-blur-md">
+        <div class="w-full max-w-lg rounded-3xl border border-gold/30 bg-white dark:bg-surface shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-white/10">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input id="cmd-input" type="text" placeholder="Type a command or jump to section..."
+                    class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
+                <button id="close-cmd-btn" type="button" class="font-mono text-[10px] px-2 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-300">ESC</button>
+            </div>
+            <div id="cmd-list" class="max-h-72 overflow-y-auto p-2.5 space-y-1">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CASE STUDY DETAIL MODAL ==================== -->
+    <div id="case-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-obsidian/75 backdrop-blur-md">
+        <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border border-gold/30 bg-white dark:bg-surface p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/10">
+                <div>
+                    <span id="cm-badge" class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-lg bg-gold/15 text-gold-deep dark:text-gold font-semibold">Category</span>
+                    <h3 id="cm-title" class="mt-2 font-syne font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">Project Title</h3>
+                    <p id="cm-role" class="mt-1 font-mono text-xs text-tealAccent-deep dark:text-tealAccent">Role</p>
+                </div>
+                <button id="close-case-btn" type="button" aria-label="Close Case Study"
+                    class="p-2 rounded-xl border border-slate-200 dark:border-white/10 hover:border-gold/50 text-slate-500 dark:text-slate-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-5">
+                <p id="cm-summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+                <div>
+                    <p class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-2.5">Key Highlights</p>
+                    <ul id="cm-highlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="rounded-2xl bg-slate-50 dark:bg-obsidian/80 border border-slate-200 dark:border-white/10 p-4">
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2">Tools &amp; Stack</p>
+                        <div id="cm-tools" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div class="rounded-2xl bg-gold/10 border border-gold/25 p-4">
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-gold-deep dark:text-gold mb-1.5">Measured Impact</p>
+                        <p id="cm-impact" class="text-sm font-medium text-slate-900 dark:text-white"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-end gap-3">
+                <button id="cm-discuss-btn" type="button"
+                    class="px-5 py-2.5 rounded-xl bg-gold text-obsidian font-mono text-xs font-bold hover:bg-gold-soft transition-colors">
+                    Discuss a Similar Project &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" role="status" aria-live="polite"
+        class="pointer-events-none fixed bottom-6 right-6 z-[80] translate-y-4 opacity-0 transition-all duration-300 flex items-center gap-2.5 px-5 py-3.5 rounded-2xl border border-gold/40 bg-obsidian text-white shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-tealAccent"></span>
+        <span id="toast-text" class="font-mono text-xs">Copied to clipboard</span>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ENGINE ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------- 1. TOAST HELPER ---------- */
+            const toastEl = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            let toastTimer = null;
+
+            function showToast(msg) {
+                if (!toastEl || !toastText) return;
+                toastText.textContent = msg;
+                toastEl.classList.remove('opacity-0', 'translate-y-4');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('opacity-0', 'translate-y-4');
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                }, 2600);
+            }
+
+            /* ---------- 2. THEME TOGGLE ---------- */
+            const themeBtn = document.getElementById('theme-toggle');
+            function toggleTheme() {
+                const isDark = document.documentElement.classList.toggle('dark');
+                try {
+                    localStorage.setItem('kk-cyber-theme', isDark ? 'dark' : 'light');
+                } catch (e) {}
+                showToast(isDark ? 'Switched to Cyber-Luxury Dark' : 'Switched to Crisp Light');
+            }
+            themeBtn?.addEventListener('click', toggleTheme);
+
+            /* ---------- 3. MOBILE MENU ---------- */
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            function setMobileMenu(open) {
+                mobileMenu?.classList.toggle('hidden', !open);
+                iconOpen?.classList.toggle('hidden', open);
+                iconClose?.classList.toggle('hidden', !open);
+                mobileBtn?.setAttribute('aria-expanded', String(open));
+            }
+            mobileBtn?.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+            document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => setMobileMenu(false)));
+
+            /* ---------- 4. SPOTLIGHT CURSOR TRACKING ON BENTO CARDS ---------- */
+            document.querySelectorAll('.spotlight-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                });
+            });
+
+            /* ---------- 5. SUBTLE 3D TILT ON HERO PROFILE CARD ---------- */
+            const heroTilt = document.getElementById('hero-tilt-card');
+            if (heroTilt && window.matchMedia('(pointer: fine)').matches) {
+                heroTilt.addEventListener('mousemove', (e) => {
+                    const rect = heroTilt.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    heroTilt.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+                });
+                heroTilt.addEventListener('mouseleave', () => {
+                    heroTilt.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+                });
+            }
+
+            /* ---------- 6. DYNAMIC ROTATING ROLE TEXT ---------- */
+            const roles = [
+                'Building Automated Business Systems',
+                'Crafting Custom AppSheet Apps',
+                'Authoring Self-Reflection Journals',
+                'Curating Pure Instrumental Soundscapes'
+            ];
+            const roleEl = document.getElementById('rotating-role');
+            let roleIdx = 0;
+            if (roleEl) {
+                setInterval(() => {
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    roleEl.style.opacity = '0';
+                    setTimeout(() => {
+                        roleEl.textContent = roles[roleIdx];
+                        roleEl.style.opacity = '1';
+                    }, 220);
+                }, 3200);
+                roleEl.style.transition = 'opacity 0.22s ease';
+            }
+
+            /* ---------- 7. PROFILE PHOTO LOADER + LOCALSTORAGE UPLOAD ---------- */
+            const photoImg = document.getElementById('profile-photo-img');
+            const monogramFallback = document.getElementById('profile-monogram-fallback');
+            const photoInput = document.getElementById('photo-upload-input');
+
+            try {
+                const savedPhoto = localStorage.getItem('kk-custom-portrait');
+                if (savedPhoto && photoImg) photoImg.src = savedPhoto;
+            } catch (e) {}
+
+            photoImg?.addEventListener('error', () => {
+                photoImg.classList.add('hidden');
+                monogramFallback?.classList.remove('hidden');
+            });
+            photoImg?.addEventListener('load', () => {
+                photoImg.classList.remove('hidden');
+                monogramFallback?.classList.add('hidden');
+            });
+
+            photoInput?.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const dataUrl = ev.target?.result;
+                    if (dataUrl && photoImg) {
+                        photoImg.src = dataUrl;
+                        photoImg.classList.remove('hidden');
+                        monogramFallback?.classList.add('hidden');
+                        try { localStorage.setItem('kk-custom-portrait', dataUrl); } catch (err) {}
+                        showToast('Profile photo updated & saved');
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            /* ---------- 8. LIVE AUTOMATION FLOW VISUALIZER ---------- */
+            const runPipeBtn = document.getElementById('run-pipeline-btn');
+            const runPipeLabel = document.getElementById('run-pipeline-label');
+            const pipeLog = document.getElementById('pipeline-log');
+            const pipeTimer = document.getElementById('pipeline-timer');
+            let pipeRunning = false;
+
+            const pipeSteps = [
+                { id: 'pipe-step-1', msg: '> [01] Capturing daily kitchen wastage & billing entries...', time: '0.3s' },
+                { id: 'pipe-step-2', msg: '> [02] Sheets Formula Engine computing KPIs & staff overtime...', time: '0.8s' },
+                { id: 'pipe-step-3', msg: '> [03] Apps Script rendering branded multi-unit PDF report...', time: '1.4s' },
+                { id: 'pipe-step-4', msg: '> [04] Dispatched Auto-Email & synced Looker Studio Dashboard!', time: '1.9s' }
+            ];
+
+            function runDemoPipeline() {
+                if (pipeRunning) return;
+                pipeRunning = true;
+                if (runPipeLabel) runPipeLabel.textContent = 'Running...';
+
+                // Reset nodes
+                pipeSteps.forEach(s => {
+                    const el = document.getElementById(s.id);
+                    el?.classList.remove('is-active', 'is-done');
+                    const dot = el?.querySelector('.pipe-dot');
+                    if (dot) dot.className = 'pipe-dot w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600';
+                });
+
+                pipeSteps.forEach((step, idx) => {
+                    setTimeout(() => {
+                        if (idx > 0) {
+                            const prev = document.getElementById(pipeSteps[idx - 1].id);
+                            prev?.classList.remove('is-active');
+                            prev?.classList.add('is-done');
+                            const prevDot = prev?.querySelector('.pipe-dot');
+                            if (prevDot) prevDot.className = 'pipe-dot w-2 h-2 rounded-full bg-gold';
+                        }
+                        const curr = document.getElementById(step.id);
+                        curr?.classList.add('is-active');
+                        const currDot = curr?.querySelector('.pipe-dot');
+                        if (currDot) currDot.className = 'pipe-dot w-2 h-2 rounded-full bg-tealAccent animate-ping';
+                        if (pipeLog) pipeLog.textContent = step.msg;
+                        if (pipeTimer) pipeTimer.textContent = step.time;
+
+                        if (idx === pipeSteps.length - 1) {
+                            setTimeout(() => {
+                                curr?.classList.remove('is-active');
+                                curr?.classList.add('is-done');
+                                if (currDot) currDot.className = 'pipe-dot w-2 h-2 rounded-full bg-tealAccent';
+                                pipeRunning = false;
+                                if (runPipeLabel) runPipeLabel.textContent = 'Run Again';
+                                showToast('Automation pipeline completed in 1.9s');
+                            }, 800);
+                        }
+                    }, idx * 850);
+                });
+            }
+            runPipeBtn?.addEventListener('click', runDemoPipeline);
+
+            /* ---------- 9. PURE WEB AUDIO API "THE OASIS SOUNDS" PLAYER ---------- */
+            let audioCtx = null;
+            let masterGain = null;
+            let droneOscs = [];
+            let chimeInterval = null;
+            let isPlaying = false;
+
+            const playBtn = document.getElementById('oasis-play-btn');
+            const iconPlay = document.getElementById('oasis-icon-play');
+            const iconPause = document.getElementById('oasis-icon-pause');
+            const eqEl = document.getElementById('oasis-eq');
+            const volSlider = document.getElementById('oasis-volume');
+            const volLabel = document.getElementById('oasis-vol-label');
+            const audioBadge = document.getElementById('audio-status-badge');
+
+            function playSoftChime() {
+                if (!audioCtx || !masterGain || !isPlaying) return;
+                const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25]; // Warm C-major pentatonic
+                const freq = notes[Math.floor(Math.random() * notes.length)];
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 0.6);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 4.2);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 4.4);
+            }
+
+            function startOasisAudio() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    masterGain = audioCtx.createGain();
+                    const vol = (Number(volSlider?.value || 45) / 100) * 0.32;
+                    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    masterGain.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + 1.2);
+                    masterGain.connect(audioCtx.destination);
+
+                    // Warm harmonic tanpura-like ambient pad (C3, G3, D4)
+                    const freqs = [130.81, 196.0, 293.66];
+                    droneOscs = freqs.map((f, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const oscGain = audioCtx.createGain();
+                        osc.type = i === 0 ? 'sine' : 'triangle';
+                        osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                        oscGain.gain.setValueAtTime(i === 0 ? 0.25 : 0.06, audioCtx.currentTime);
+                        osc.connect(oscGain);
+                        oscGain.connect(masterGain);
+                        osc.start();
+                        return osc;
+                    });
+
+                    isPlaying = true;
+                    playSoftChime();
+                    chimeInterval = setInterval(playSoftChime, 3600);
+
+                    iconPlay?.classList.add('hidden');
+                    iconPause?.classList.remove('hidden');
+                    eqEl?.classList.add('eq-playing');
+                    if (audioBadge) {
+                        audioBadge.textContent = 'Playing Live';
+                        audioBadge.className = 'font-mono text-[10px] text-tealAccent uppercase';
+                    }
+                } catch (err) {
+                    console.error('Web Audio error:', err);
+                    showToast('Audio unavailable in this browser');
+                }
+            }
+
+            function stopOasisAudio() {
+                isPlaying = false;
+                clearInterval(chimeInterval);
+                if (masterGain && audioCtx) {
+                    masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+                }
+                setTimeout(() => {
+                    droneOscs.forEach(o => { try { o.stop(); } catch (e) {} });
+                    droneOscs = [];
+                }, 420);
+
+                iconPlay?.classList.remove('hidden');
+                iconPause?.classList.add('hidden');
+                eqEl?.classList.remove('eq-playing');
+                if (audioBadge) {
+                    audioBadge.textContent = 'Paused';
+                    audioBadge.className = 'font-mono text-[10px] text-slate-400 uppercase';
+                }
+            }
+
+            function toggleOasisAudio() {
+                if (isPlaying) stopOasisAudio();
+                else startOasisAudio();
+            }
+
+            playBtn?.addEventListener('click', toggleOasisAudio);
+            volSlider?.addEventListener('input', (e) => {
+                const v = Number(e.target.value);
+                if (volLabel) volLabel.textContent = `${v}%`;
+                if (masterGain && audioCtx && isPlaying) {
+                    masterGain.gain.setTargetAtTime((v / 100) * 0.32, audioCtx.currentTime, 0.08);
+                }
+            });
+
+            /* ---------- 10. LIVE IST CLOCK ---------- */
+            const clockEl = document.getElementById('live-ist-clock');
+            function updateISTClock() {
+                if (!clockEl) return;
+                try {
+                    const now = new Date();
+                    const formatted = new Intl.DateTimeFormat('en-IN', {
+                        timeZone: 'Asia/Kolkata',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: true
+                    }).format(now);
+                    clockEl.textContent = `${formatted} IST`;
+                } catch (e) {
+                    clockEl.textContent = new Date().toLocaleTimeString();
+                }
+            }
+            updateISTClock();
+            setInterval(updateISTClock, 1000);
+
+            /* ---------- 11. ANIMATED METRICS COUNTER ON SCROLL ---------- */
+            const metricsCard = document.getElementById('metrics-card');
+            let metricsAnimated = false;
+            if (metricsCard && 'IntersectionObserver' in window) {
+                const mObs = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !metricsAnimated) {
+                        metricsAnimated = true;
+                        document.querySelectorAll('.metric-counter').forEach(el => {
+                            const target = Number(el.getAttribute('data-target') || 0);
+                            let current = 0;
+                            const step = Math.max(1, Math.ceil(target / 24));
+                            const timer = setInterval(() => {
+                                current += step;
+                                if (current >= target) {
+                                    el.textContent = String(target);
+                                    clearInterval(timer);
+                                } else {
+                                    el.textContent = String(current);
+                                }
+                            }, 45);
+                        });
+                    }
+                }, { threshold: 0.3 });
+                mObs.observe(metricsCard);
+            }
+
+            /* ---------- 12. PORTFOLIO FILTERING ---------- */
+            const pfTabs = document.querySelectorAll('.pf-tab');
+            const pfItems = document.querySelectorAll('.portfolio-item');
+
+            function filterPortfolio(cat) {
+                pfTabs.forEach(tab => {
+                    const active = tab.getAttribute('data-filter') === cat;
+                    tab.className = active
+                        ? 'pf-tab active px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all bg-gold text-obsidian shadow-md shadow-gold/20'
+                        : 'pf-tab px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-surface/80 text-slate-700 dark:text-slate-300 hover:border-gold/50';
+                });
+
+                pfItems.forEach(item => {
+                    const match = cat === 'all' || item.getAttribute('data-category') === cat;
+                    item.classList.remove('animate-in');
+                    if (match) {
+                        item.classList.remove('is-hidden');
+                        void item.offsetWidth;
+                        item.classList.add('animate-in');
+                    } else {
+                        item.classList.add('is-hidden');
+                    }
+                });
+            }
+
+            pfTabs.forEach(t => t.addEventListener('click', () => filterPortfolio(t.getAttribute('data-filter'))));
+            document.querySelectorAll('[data-jump-filter]').forEach(link => {
+                link.addEventListener('click', () => filterPortfolio(link.getAttribute('data-jump-filter')));
+            });
+
+            /* ---------- 13. CASE STUDY DETAIL MODAL ---------- */
+            const caseData = {
+                hospitality: {
+                    badge: 'Automation & BI',
+                    title: 'Hospitality Ops & Automation Suite',
+                    role: 'Automation Architect & Operations Lead',
+                    summary: 'Engineered a unified Google Workspace automation backbone connecting Central Kitchen, Annamaya, Velliah, and High Key Bar Kitchen into a single zero-error reporting pipeline.',
+                    highlights: [
+                        'Automated daily food wastage tracking with instant branded PDF generation via Apps Script.',
+                        'Centralized inventory reconciliation and inter-unit stock transfer logs.',
+                        'Automated staff attendance, shift tracking, and overtime calculation sheets.',
+                        'Executive Looker Studio dashboard giving real-time visibility across all 4 units.'
+                    ],
+                    tools: ['Google Sheets', 'Apps Script', 'Looker Studio', 'Auto PDF', 'Gmail Triggers'],
+                    impact: 'Eliminated hours of daily manual spreadsheet work and delivered 100% on-time executive PDF reports.',
+                    topic: 'Google Sheets Automation'
+                },
+                appsheet: {
+                    badge: 'Mobile AppSheet Suite',
+                    title: 'THANJAVUR FARMERS & TNJ BILLS',
+                    role: 'No-Code Mobile App Developer',
+                    summary: 'Built custom Android & iOS business applications on AppSheet tailored for ground-level agricultural teams and fast-paced hospitality billing workflows.',
+                    highlights: [
+                        'THANJAVUR FARMERS: Streamlined farmer network onboarding, produce logs, and field coordination.',
+                        'TNJ BILLS: Rapid mobile invoicing, expense capture, and daily settlement summaries.',
+                        'Offline-capable mobile forms that auto-sync cleanly to Google Sheets databases.'
+                    ],
+                    tools: ['AppSheet', 'Google Sheets', 'Mobile UX', 'Cloud Automation'],
+                    impact: 'Replaced paper registers with instant mobile data capture and real-time cloud records.',
+                    topic: 'AppSheet App'
+                },
+                'book-en': {
+                    badge: 'Published Book (Amazon KDP)',
+                    title: 'THE UNSENT LETTERS / THE MASK STAYS HERE',
+                    role: 'Author & Independent Publisher',
+                    summary: 'A 76-page psychological guided self-reflection journal published globally on Amazon KDP, created to help readers confront unspoken emotions and drop everyday masks.',
+                    highlights: [
+                        '76 carefully structured pages of introspective prompts and unsent letter spaces.',
+                        'Minimalist, calming interior typography designed for distraction-free journaling.',
+                        'End-to-end independent publishing, cover direction, and KDP distribution.'
+                    ],
+                    tools: ['Amazon KDP', 'Editorial Design', 'Psychology', 'Self-Publishing'],
+                    impact: 'Published globally on Amazon KDP as a practical tool for emotional clarity and mindfulness.',
+                    topic: 'Business Collaboration'
+                },
+                'book-ta': {
+                    badge: 'Tamil KDP Publication',
+                    title: 'கண்ணாடிக்குத் தெரியாத என் முகம்',
+                    role: 'Tamil Author & Publisher',
+                    summary: 'A 74-page Tamil self-reflection guided journal published on Amazon KDP, bringing deep, relatable emotional introspection to Tamil readers worldwide.',
+                    highlights: [
+                        '74 pages of original Tamil reflection prompts exploring inner identity and calm.',
+                        'Crafted with authentic, heartfelt Tamil prose for everyday readers.',
+                        'Published and distributed internationally via Amazon KDP.'
+                    ],
+                    tools: ['Amazon KDP', 'Tamil Literature', 'Mindfulness', 'Book Layout'],
+                    impact: 'Bridged modern psychological journaling with expressive Tamil storytelling.',
+                    topic: 'Business Collaboration'
+                },
+                oasis: {
+                    badge: 'Digital Media Brand',
+                    title: 'The Oasis Sounds & @theoasis.you',
+                    role: 'Founder & Audio Curator',
+                    summary: 'A dedicated relaxation and mindfulness ecosystem combining long-form pure instrumental sleep & temple ambience soundscapes on YouTube with calming daily reflections on Instagram.',
+                    highlights: [
+                        'Pure instrumental deep-sleep music and serene temple ambience productions.',
+                        'Cohesive visual and audio brand identity across YouTube and @theoasis.you.',
+                        'Built to offer listeners a quiet digital sanctuary free from noise.'
+                    ],
+                    tools: ['YouTube', 'Instagram', 'Suno AI', 'Audio Mastering', 'Brand Strategy'],
+                    impact: 'Growing organic mindfulness brand delivering calm, restorative audio experiences.',
+                    topic: 'Business Collaboration'
+                },
+                ventures: {
+                    badge: 'Commercial Ventures',
+                    title: 'Kaja Traders & Mobility Ventures',
+                    role: 'Founder & Business Operator',
+                    summary: 'Multi-sector entrepreneurial initiatives spanning B2B agricultural produce export under Kaja Traders and a modern Own-Drive Car Rental service in Tamil Nadu.',
+                    highlights: [
+                        'Kaja Traders: Structured B2B agricultural export sourcing and buyer-ready listings.',
+                        'Self-Drive Mobility: Transparent, reliable own-drive car rental operations.',
+                        'Backed by custom Google Workspace & AppSheet tracking systems for lean management.'
+                    ],
+                    tools: ['B2B Export', 'Operations', 'Self-Drive Mobility', 'Digital Marketing'],
+                    impact: 'Combines traditional regional commerce with modern automated operational discipline.',
+                    topic: 'Business Collaboration'
+                }
+            };
+
+            const caseModal = document.getElementById('case-modal');
+            const closeCaseBtn = document.getElementById('close-case-btn');
+            const cmDiscussBtn = document.getElementById('cm-discuss-btn');
+            let currentCaseTopic = 'Google Sheets Automation';
+
+            function openCaseModal(key) {
+                const data = caseData[key];
+                if (!data || !caseModal) return;
+                currentCaseTopic = data.topic;
+                document.getElementById('cm-badge').textContent = data.badge;
+                document.getElementById('cm-title').textContent = data.title;
+                document.getElementById('cm-role').textContent = data.role;
+                document.getElementById('cm-summary').textContent = data.summary;
+                document.getElementById('cm-impact').textContent = data.impact;
+
+                const hlEl = document.getElementById('cm-highlights');
+                hlEl.innerHTML = data.highlights.map(h => `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span>${h}</span></li>`).join('');
+
+                const toolsEl = document.getElementById('cm-tools');
+                toolsEl.innerHTML = data.tools.map(t => `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 font-mono text-[11px] text-slate-700 dark:text-slate-200">${t}</span>`).join('');
+
+                caseModal.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('[data-open-case]').forEach(btn => {
+                btn.addEventListener('click', () => openCaseModal(btn.getAttribute('data-open-case')));
+            });
+            closeCaseBtn?.addEventListener('click', () => caseModal?.classList.add('hidden'));
+            caseModal?.addEventListener('click', (e) => {
+                if (e.target === caseModal) caseModal.classList.add('hidden');
+            });
+            cmDiscussBtn?.addEventListener('click', () => {
+                caseModal?.classList.add('hidden');
+                selectTopicPill(currentCaseTopic);
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            /* ---------- 14. COPY EMAIL (IFRAME-SAFE) ---------- */
+            function copyEmail() {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = 'k.kaja.avk@gmail.com';
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('k.kaja.avk@gmail.com copied!');
+                } catch (e) {
+                    showToast('Email: k.kaja.avk@gmail.com');
+                }
+            }
+            document.querySelectorAll('[data-copy-email]').forEach(b => b.addEventListener('click', copyEmail));
+
+            /* ---------- 15. COMMAND PALETTE (⌘K QUICK JUMP) ---------- */
+            const cmdModal = document.getElementById('cmd-modal');
+            const cmdInput = document.getElementById('cmd-input');
+            const cmdList = document.getElementById('cmd-list');
+            const openCmdBtn = document.getElementById('open-cmd-btn');
+            const closeCmdBtn = document.getElementById('close-cmd-btn');
+
+            const commands = [
+                { label: 'Jump to Overview (Hero)', tag: 'Section', action: () => document.getElementById('overview')?.scrollIntoView({ behavior: 'smooth' }) },
+                { label: 'Run Live Automation Pipeline Demo', tag: 'Interactive', action: () => { document.getElementById('ecosystem')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(runDemoPipeline, 450); } },
+                { label: 'Play / Pause "The Oasis Sounds"', tag: 'Audio', action: () => toggleOasisAudio() },
+                { label: 'Jump to Portfolio & 3D Books', tag: 'Section', action: () => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' }) },
+                { label: 'Copy Email (k.kaja.avk@gmail.com)', tag: 'Action', action: () => copyEmail() },
+                { label: 'Toggle Dark / Light Theme', tag: 'Theme', action: () => toggleTheme() },
+                { label: 'Jump to Contact Hub', tag: 'Section', action: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) }
+            ];
+
+            function renderCommands(filter = '') {
+                if (!cmdList) return;
+                const q = filter.toLowerCase();
+                const filtered = commands.filter(c => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+                cmdList.innerHTML = filtered.length
+                    ? filtered.map((c, i) => `
+                        <button type="button" data-cmd-idx="${commands.indexOf(c)}"
+                            class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left text-sm text-slate-800 dark:text-slate-200 hover:bg-gold/15 hover:text-gold-deep dark:hover:text-gold transition-colors">
+                            <span>${c.label}</span>
+                            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400">${c.tag}</span>
+                        </button>`).join('')
+                    : `<p class="px-4 py-6 text-center text-xs text-slate-400">No matching commands.</p>`;
+
+                cmdList.querySelectorAll('[data-cmd-idx]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idx = Number(btn.getAttribute('data-cmd-idx'));
+                        closeCmdModal();
+                        commands[idx]?.action();
+                    });
+                });
+            }
+
+            function openCmdModal() {
+                cmdModal?.classList.remove('hidden');
+                if (cmdInput) {
+                    cmdInput.value = '';
+                    renderCommands('');
+                    setTimeout(() => cmdInput.focus(), 50);
+                }
+            }
+            function closeCmdModal() {
+                cmdModal?.classList.add('hidden');
+            }
+
+            openCmdBtn?.addEventListener('click', openCmdModal);
+            closeCmdBtn?.addEventListener('click', closeCmdModal);
+            cmdModal?.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmdModal(); });
+            cmdInput?.addEventListener('input', (e) => renderCommands(e.target.value));
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    cmdModal?.classList.contains('hidden') ? openCmdModal() : closeCmdModal();
+                } else if (e.key === 'Escape') {
+                    closeCmdModal();
+                    caseModal?.classList.add('hidden');
+                }
+            });
+
+            /* ---------- 16. CONTACT HUB PILL SELECTOR & FORM ---------- */
+            let selectedTopic = 'Google Sheets Automation';
+            const topicPills = document.querySelectorAll('.topic-pill');
+
+            function selectTopicPill(topic) {
+                selectedTopic = topic;
+                topicPills.forEach(p => {
+                    const active = p.getAttribute('data-topic') === topic;
+                    p.className = active
+                        ? 'topic-pill active px-3.5 py-2 rounded-xl text-xs font-medium bg-gold text-obsidian font-semibold transition-all'
+                        : 'topic-pill px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian text-slate-700 dark:text-slate-300 hover:border-gold/50 transition-all';
+                });
+            }
+            topicPills.forEach(p => p.addEventListener('click', () => selectTopicPill(p.getAttribute('data-topic'))));
+
+            const contactForm = document.getElementById('contact-form');
+            const cError = document.getElementById('c-error');
+            const cSuccess = document.getElementById('c-success');
+            const cSuccessText = document.getElementById('c-success-text');
+            const cSuccessMailto = document.getElementById('c-success-mailto');
+            const cResetBtn = document.getElementById('c-reset-btn');
+            const mailtoLaunchBtn = document.getElementById('mailto-launch-btn');
+
+            function buildMailtoHref() {
+                const name = document.getElementById('c-name')?.value.trim() || 'Visitor';
+                const msg = document.getElementById('c-message')?.value.trim() || 'Hello Kajendran, I would love to discuss a project with you.';
+                const subject = encodeURIComponent(`[Portfolio Inquiry] ${selectedTopic} — ${name}`);
+                const body = encodeURIComponent(`Hi Kajendran,\n\nTopic: ${selectedTopic}\nName: ${name}\n\n${msg}`);
+                return `mailto:k.kaja.avk@gmail.com?subject=${subject}&body=${body}`;
+            }
+
+            mailtoLaunchBtn?.addEventListener('click', () => {
+                window.location.href = buildMailtoHref();
+            });
+
+            contactForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('c-name')?.value.trim();
+                const email = document.getElementById('c-email')?.value.trim();
+                const message = document.getElementById('c-message')?.value.trim();
+                const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '');
+
+                if (!name || !email || !message) {
+                    cError.textContent = 'Please fill in your name, email, and project details.';
+                    cError.classList.remove('hidden');
+                    return;
+                }
+                if (!emailOk) {
+                    cError.textContent = 'Please enter a valid email address.';
+                    cError.classList.remove('hidden');
+                    return;
+                }
+
+                cError.classList.add('hidden');
+                contactForm.classList.add('hidden');
+                if (cSuccessText) {
+                    cSuccessText.textContent = `Thanks, ${name}! Your "${selectedTopic}" inquiry is ready. Click below if you want to send it directly via your email app, or Kajendran will follow up at ${email}.`;
+                }
+                if (cSuccessMailto) cSuccessMailto.href = buildMailtoHref();
+                cSuccess?.classList.remove('hidden');
+                showToast('Inquiry submitted!');
+            });
+
+            cResetBtn?.addEventListener('click', () => {
+                contactForm?.reset();
+                cSuccess?.classList.add('hidden');
+                contactForm?.classList.remove('hidden');
+            });
+
+            /* ---------- 17. SCROLL REVEAL OBSERVER ---------- */
+            const reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries, o) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            o.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                reveals.forEach(el => obs.observe(el));
+            } else {
+                reveals.forEach(el => el.classList.add('is-visible'));
+            }
+        });
+    </script>
+</body>
+</html>
